@@ -30,6 +30,8 @@ describe('submission workflow', () => {
     await user.click(screen.getByRole('button', { name: /submit request/i }));
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('REQ-TEST'));
     expect(localStorage.getItem(DRAFT_STORAGE_KEY)).toBeNull();
+    window.dispatchEvent(new Event('pagehide'));
+    expect(localStorage.getItem(DRAFT_STORAGE_KEY)).toBeNull();
   });
   it('retains the draft after failure', async () => {
     mockedSubmit.mockRejectedValue(new Error('offline'));

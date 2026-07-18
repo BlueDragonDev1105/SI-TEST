@@ -12,6 +12,8 @@ export function useDraftPersistence(form: UseFormReturn<FormValues>, currentStep
     stepRef.current = currentStep;
   }, [currentStep]);
   const flush = useCallback((stepOverride?: number) => {
+    const hasPendingWrite = timer.current !== null;
+    if (!hasPendingWrite && stepOverride === undefined) return;
     if (timer.current !== null) {
       window.clearTimeout(timer.current);
       timer.current = null;
