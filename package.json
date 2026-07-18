@@ -1,8 +1,7 @@
 {
-  "name": "si",
+  "name": "multi-step-application-contract-request-wizard",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Production-quality multi-step application and contract request wizard",
   "scripts": {
     "test": "vitest run",
     "dev": "vite",
@@ -16,9 +15,6 @@
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run format:check && npm run typecheck && npm run test && npm run build"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "type": "module",
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -51,5 +47,6 @@
     "typescript-eslint": "^8.64.0",
     "vite": "^8.1.5",
     "vitest": "^4.1.10"
-  }
+  },
+  "private": true
 }
