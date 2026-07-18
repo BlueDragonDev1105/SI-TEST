@@ -12,6 +12,7 @@ export function StickyActionBar() {
   return (
     <Paper
       component="footer"
+      data-sticky-action-bar
       elevation={8}
       sx={{
         position: 'sticky',

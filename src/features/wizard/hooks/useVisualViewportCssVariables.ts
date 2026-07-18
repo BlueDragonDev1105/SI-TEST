@@ -11,8 +11,10 @@ export function useVisualViewportCssVariables() {
         frame = 0;
         const height = viewport?.height ?? window.innerHeight;
         const top = viewport?.offsetTop ?? 0;
+        const bottomInset = Math.max(0, window.innerHeight - (top + height));
         root.style.setProperty('--visual-viewport-height', `${height}px`);
         root.style.setProperty('--visual-viewport-offset-top', `${top}px`);
+        root.style.setProperty('--visual-viewport-bottom-inset', `${bottomInset}px`);
       });
     };
     update();

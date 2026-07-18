@@ -9,10 +9,12 @@ import { StickyActionBar } from '../../components/layout/StickyActionBar';
 import { SubmissionStatus } from '../../components/feedback/SubmissionStatus';
 import { useVisualViewportCssVariables } from './hooks/useVisualViewportCssVariables';
 import { useFocusOnStepChange } from './hooks/useFocusOnStepChange';
+import { useFocusedFieldVisibility } from './hooks/useFocusedFieldVisibility';
 
 export function WizardPage() {
   const { state } = useWizard();
   useVisualViewportCssVariables();
+  useFocusedFieldVisibility();
   const focusRef = useFocusOnStepChange(state.currentStep);
   useEffect(() => {
     if (state.draftRestored) {

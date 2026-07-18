@@ -7,6 +7,7 @@ describe('visual viewport hook', () => {
     vi.restoreAllMocks();
     document.documentElement.style.removeProperty('--visual-viewport-height');
     document.documentElement.style.removeProperty('--visual-viewport-offset-top');
+    document.documentElement.style.removeProperty('--visual-viewport-bottom-inset');
   });
   it('updates CSS variables and cleans listeners', () => {
     const resize = vi.fn();
@@ -31,6 +32,9 @@ describe('visual viewport hook', () => {
     );
     expect(document.documentElement.style.getPropertyValue('--visual-viewport-offset-top')).toBe(
       '12px',
+    );
+    expect(document.documentElement.style.getPropertyValue('--visual-viewport-bottom-inset')).toBe(
+      `${Math.max(0, window.innerHeight - 512)}px`,
     );
     unmount();
     expect(viewport.removeEventListener).toHaveBeenCalledTimes(2);
